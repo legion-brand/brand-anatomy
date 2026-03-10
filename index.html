@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Anatomy of a Breakthrough Brand — Legion Brand Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0c1010;--mint:#51f6c0;--cyan:#07e1e8;
+  --uvblue:#6d51f6;--lime:#d8ff28;--yellow:#ffd14a;
+  --white:#ffffff;--panel-w:390px;
+}
+html,body{width:100%;height:100%;background:var(--black);color:var(--white);
+  font-family:'Montserrat',sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;z-index:0;background:
+  radial-gradient(ellipse 70% 55% at 12% 18%,rgba(7,225,232,0.13) 0%,transparent 60%),
+  radial-gradient(ellipse 50% 45% at 88% 78%,rgba(109,81,246,0.18) 0%,transparent 55%),
+  radial-gradient(ellipse 45% 40% at 75% 12%,rgba(81,246,192,0.08) 0%,transparent 50%),
+  radial-gradient(ellipse 40% 35% at 18% 82%,rgba(255,209,74,0.07) 0%,transparent 50%),
+  #0c1010}
+canvas{position:relative;z-index:1;display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas.grabbing{cursor:grabbing}
+
+/* ── HEADER ────────────────────────────────────────────── */
+#header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:50px 66px 22px;
+  background:linear-gradient(to bottom,rgba(12,16,16,0.97) 60%,transparent);
+  pointer-events:none;
+}
+#logo svg{height:52px;width:auto;pointer-events:auto}
+#header-center{
+  text-align:center;position:absolute;left:50%;transform:translateX(-50%);
+}
+#header-center h1{
+  font-size:18px;font-weight:700;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--mint);
+}
+#header-center p{
+  font-size:12px;font-weight:300;letter-spacing:0.14em;
+  text-transform:uppercase;color:rgba(255,255,255,0.28);margin-top:4px;
+}
+
+/* Mobile header — stacked */
+@media(max-width:700px){
+  #header{
+    flex-direction:column;align-items:flex-start;
+    padding:44px 28px 16px;gap:0;
+  }
+  #logo svg{height:34px}
+  #header-divider{
+    width:100%;height:1px;
+    background:linear-gradient(to right,rgba(81,246,192,0.25),transparent);
+    margin:12px 0 10px;
+  }
+  #header-center{
+    position:static;transform:none;text-align:left;
+  }
+  #header-center h1{font-size:13px;letter-spacing:0.16em}
+  #header-center p{font-size:10px;margin-top:3px}
+}
+@media(min-width:701px){#header-divider{display:none}}
+
+/* ── PANEL ─────────────────────────────────────────────── */
+#panel{
+  position:fixed;right:0;top:0;bottom:0;
+  width:var(--panel-w);z-index:300;
+  background:rgba(10,13,13,0.97);
+  border-left:1px solid rgba(255,255,255,0.07);
+  display:flex;flex-direction:column;
+  transform:translateX(100%);
+  transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+}
+#panel.open{transform:translateX(0)}
+#panel.minimised{transform:translateX(calc(100% - 48px))}
+
+/* Side tab for desktop */
+#panel-tab{
+  position:absolute;left:-36px;top:50%;transform:translateY(-50%);
+  width:36px;height:88px;
+  background:rgba(10,13,13,0.97);
+  border:1px solid rgba(255,255,255,0.07);border-right:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;opacity:0;pointer-events:none;
+  transition:opacity 0.3s,border-color 0.2s,color 0.2s;
+  writing-mode:vertical-rl;
+  font-size:8px;font-weight:700;letter-spacing:0.18em;
+  text-transform:uppercase;color:rgba(255,255,255,0.4);
+}
+#panel.open #panel-tab,#panel.minimised #panel-tab{opacity:1;pointer-events:auto}
+#panel-tab:hover{border-color:var(--mint);color:var(--mint)}
+
+#panel-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:24px 24px 16px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  flex-shrink:0;
+}
+#panel-title-row{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+#panel-cat{font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase}
+#panel-name{font-size:22px;font-weight:800;letter-spacing:-0.01em;text-transform:uppercase;line-height:1.1;color:var(--white)}
+#panel-controls{display:flex;gap:8px;align-items:center;flex-shrink:0;padding-left:12px}
+.panel-btn{
+  width:30px;height:30px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,0.15);border-radius:50%;
+  font-size:14px;color:rgba(255,255,255,0.45);
+  transition:border-color 0.2s,color 0.2s;flex-shrink:0;
+}
+.panel-btn:hover{border-color:var(--mint);color:var(--mint)}
+#panel-accent{height:2px;flex-shrink:0}
+#panel-body{flex:1;overflow-y:auto;padding:20px 24px 32px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.1) transparent}
+#panel-sub{font-size:11px;font-weight:300;letter-spacing:0.1em;color:rgba(255,255,255,0.35);margin-bottom:16px;text-transform:uppercase}
+#panel-desc{font-size:14px;font-weight:300;line-height:1.9;color:rgba(255,255,255,0.7);margin-bottom:22px}
+#panel-insight-box{padding:16px;margin-bottom:20px;background:rgba(255,255,255,0.03);border-left:2px solid}
+#panel-insight-lbl{font-size:9px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:8px}
+#panel-insight{font-size:14px;font-weight:300;font-style:italic;line-height:1.75;color:rgba(255,255,255,0.88)}
+#panel-links{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.28);line-height:2.2}
+#panel-links strong{display:block;font-weight:700;color:rgba(255,255,255,0.38);margin-bottom:4px}
+
+/* Mobile panel — slides up from bottom */
+@media(max-width:700px){
+  :root{--panel-w:100%}
+  #panel{top:auto;height:72vh;transform:translateY(100%);border-left:none;border-top:1px solid rgba(255,255,255,0.08)}
+  #panel.open{transform:translateY(0)}
+  #panel.minimised{transform:translateY(calc(100% - 56px))}
+  #panel-tab{
+    left:auto;right:auto;top:auto;bottom:100%;transform:none;
+    width:100%;height:44px;writing-mode:horizontal-tb;
+    font-size:9px;letter-spacing:0.18em;
+    border:none;border-top:1px solid rgba(255,255,255,0.1);border-bottom:none;
+    background:rgba(10,13,13,0.97);
+  }
+  #panel-tab-arrow{margin-right:8px;transition:transform 0.3s}
+  #panel.minimised #panel-tab-arrow{transform:rotate(180deg)}
+}
+
+/* ── ZOOM CONTROLS ─────────────────────────────────────── */
+#zoom-controls{position:fixed;bottom:54px;right:32px;z-index:200;display:flex;flex-direction:column;gap:6px}
+.zoom-btn{
+  width:36px;height:36px;background:rgba(14,18,18,0.92);
+  border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.55);
+  font-size:18px;font-weight:300;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;user-select:none;transition:border-color 0.2s,color 0.2s;
+  backdrop-filter:blur(8px);
+}
+.zoom-btn:hover{border-color:var(--mint);color:var(--mint)}
+@media(max-width:700px){#zoom-controls{bottom:auto;top:50%;right:14px;transform:translateY(-50%)}}
+
+/* ── CTA ──────────────────────────────────────────────── */
+#cta{
+  position:fixed;bottom:36px;left:66px;z-index:200;
+  display:flex;align-items:center;gap:12px;
+  background:var(--mint);color:var(--black);
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;font-weight:800;letter-spacing:0.18em;
+  text-transform:uppercase;padding:14px 24px;
+  text-decoration:none;cursor:pointer;
+  transition:background 0.2s,transform 0.15s;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+}
+#cta:hover{background:var(--cyan);transform:translateY(-2px)}
+#cta svg{width:12px;height:12px}
+@media(max-width:700px){
+  #cta{left:50%;transform:translateX(-50%);bottom:18px;font-size:10px;padding:12px 20px;white-space:nowrap}
+  #cta:hover{transform:translateX(-50%) translateY(-2px)}
+}
+
+/* ── LEGEND ───────────────────────────────────────────── */
+#legend{position:fixed;left:66px;bottom:100px;z-index:200;pointer-events:none}
+.leg{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.leg-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.leg-lbl{font-size:10px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.3)}
+@media(max-width:700px){#legend{display:none}}
+
+/* ── HINT ─────────────────────────────────────────────── */
+#hint{
+  position:fixed;bottom:36px;left:50%;transform:translateX(-50%);
+  font-size:10px;font-weight:400;letter-spacing:0.16em;
+  text-transform:uppercase;color:rgba(255,255,255,0.2);
+  pointer-events:none;white-space:nowrap;z-index:200;
+  transition:opacity 0.8s ease;
+}
+@media(max-width:700px){#hint{bottom:72px;font-size:9px}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="canvas"></canvas>
+
+<!-- Header -->
+<div id="header">
+  <div id="logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2010.34 682.43">
+      <style>.lc{fill:#f7f1f2}</style>
+      <path class="lc" d="M1281.68,549.94h42.31c16.76,0,25.55,9.6,25.55,22.98,0,8.92-4.19,15.82-11.49,19.47v.27c9.73,3.11,15.55,11.22,15.55,21.77,0,13.79-8.92,23.93-26.09,23.93h-45.83v-88.42ZM1321.83,585.77c7.17,0,10.55-4.33,10.55-9.87s-2.7-9.87-10.68-9.87h-22.71v19.74h22.85ZM1324.53,622.4c8.11,0,11.36-4.73,11.36-10.54s-4.06-10.68-11.22-10.68h-25.69v21.23h25.55Z"/>
+      <path class="lc" d="M1367.53,549.94h37.04c22.44,0,32.31,12.3,32.31,29.2,0,13.93-6.62,23.52-18.52,27.44l21.77,31.77h-20.55l-18.79-29.88h-15.95v29.88h-17.3v-88.42ZM1404.84,592.39c10.95,0,14.6-5.68,14.6-13.25s-3.65-13.11-14.6-13.11h-20.01v26.36h20.01Z"/>
+      <path class="lc" d="M1451.35,586.58c0-23.66,13.52-38.39,38.53-38.39s38.8,14.74,38.8,38.39v51.78h-17.3v-26.5h-43.13v26.5h-16.9v-51.78ZM1511.37,596.18v-9.6c0-14.2-7.03-22.31-21.63-22.31s-21.5,8.11-21.5,22.31v9.6h43.13Z"/>
+      <path class="lc" d="M1544.09,585.09c0-22.71,13.38-36.91,37.58-36.91s37.58,14.2,37.58,36.91v53.27h-17.3v-53.27c0-13.11-6.76-20.82-20.28-20.82s-20.28,7.71-20.28,20.82v53.27h-17.3v-53.27Z"/>
+      <path class="lc" d="M1636.7,549.94h31.36c30.96,0,47.18,17.71,47.18,44.21s-16.22,44.21-47.18,44.21h-31.36v-88.42ZM1668.07,622.4c20.41,0,29.61-11.09,29.61-28.26s-9.19-28.12-29.61-28.12h-14.06v56.38h14.06Z"/>
+      <path class="lc" d="M1767.57,549.94h17.3v72.46h46.24v15.95h-63.54v-88.42Z"/>
+      <path class="lc" d="M1842.88,586.58c0-23.66,13.52-38.39,38.53-38.39s38.8,14.74,38.8,38.39v51.78h-17.3v-26.5h-43.13v26.5h-16.9v-51.78ZM1902.9,596.18v-9.6c0-14.2-7.03-22.31-21.63-22.31s-21.5,8.11-21.5,22.31v9.6h43.13Z"/>
+      <path class="lc" d="M1937.65,549.94h42.32c16.76,0,25.55,9.6,25.55,22.98,0,8.92-4.19,15.82-11.49,19.47v.27c9.73,3.11,15.55,11.22,15.55,21.77,0,13.79-8.92,23.93-26.09,23.93h-45.83v-88.42ZM1977.8,585.77c7.17,0,10.54-4.33,10.54-9.87s-2.7-9.87-10.68-9.87h-22.71v19.74h22.85ZM1980.51,622.4c8.11,0,11.36-4.73,11.36-10.54s-4.06-10.68-11.22-10.68h-25.69v21.23h25.55Z"/>
+      <path class="lc" d="M1.42,11.35h89.08c.78,0,1.42.63,1.42,1.42v350.52c0,.78.63,1.42,1.42,1.42h225.93c.78,0,1.42.63,1.42,1.42v89.08c0,.78-.63,1.42-1.42,1.42H1.42c-.78,0-1.42-.63-1.42-1.42V12.77c0-.78.63-1.42,1.42-1.42Z"/>
+      <path class="lc" d="M1280.11,288.45c0-102.12,74.89-177.02,181.1-177.02s181.1,74.9,181.1,177.02-74.89,177.01-181.1,177.01-181.1-74.89-181.1-177.01ZM1549.03,288.45c0-53.79-35.4-91.23-87.83-91.23s-87.83,37.45-87.83,91.23,35.4,91.23,87.83,91.23,87.83-37.45,87.83-91.23Z"/>
+      <path class="lc" d="M754.44,288.45c0-102.12,74.89-177.02,181.1-177.02s181.1,74.9,181.1,177.02-74.89,177.01-181.1,177.01-181.1-74.89-181.1-177.01ZM1023.37,288.45c0-53.79-35.4-91.23-87.83-91.23s-87.83,37.45-87.83,91.23,35.4,91.23,87.83,91.23,87.83-37.45,87.83-91.23Z"/>
+      <path class="lc" d="M1678.09,282.32c0-113.02,66.72-170.89,166.13-170.89s166.12,57.19,166.12,170.89v172.88c0,.78-.63,1.42-1.42,1.42h-89.08c-.78,0-1.42-.63-1.42-1.42v-172.88c0-58.55-29.95-85.1-74.21-85.1s-74.21,26.55-74.21,85.1v172.88c0,.78-.63,1.42-1.42,1.42h-89.08c-.78,0-1.42-.63-1.42-1.42v-172.88Z"/>
+      <rect class="lc" x="1152.41" y="111.43" width="91.91" height="345.19" rx="1.42" ry="1.42"/>
+      <rect class="lc" x="1152.41" width="91.91" height="79.1" rx="1.42" ry="1.42"/>
+      <path class="lc" d="M1115.21,505.41c.79,0,1.43.65,1.43,1.43-.7,101.39-75.39,175.58-181.1,175.58s-180.4-74.19-181.1-175.58c0-.79.64-1.43,1.43-1.43h90.44c.78,0,1.4.63,1.41,1.4.61,53.03,35.85,89.83,87.82,89.83s87.21-36.79,87.82-89.83c0-.78.63-1.4,1.41-1.4h90.44Z"/>
+      <path class="lc" d="M601.04,354.69c-.37,0-.73.15-.99.42-15.34,15.48-36.82,24.58-62.49,24.58-42.07,0-73.17-24.13-83.81-61.46-.26-.9.43-1.8,1.37-1.8h260.14c.71,0,1.31-.52,1.41-1.22,1.2-8.7,1.99-17.57,1.99-26.75,0-102.12-74.89-177.02-181.1-177.02s-181.1,74.9-181.1,177.02,74.89,177.01,181.1,177.01c80.68,0,143.14-43.3,168.58-108.85.36-.93-.33-1.93-1.33-1.93h-103.76ZM537.56,197.22c38.89,0,68.38,20.63,81.03,53.22.36.92-.34,1.92-1.33,1.92h-159.41c-.99,0-1.69-.99-1.33-1.92,12.65-32.6,42.14-53.22,81.03-53.22Z"/>
+    </svg>
+  </div>
+  <div id="header-divider"></div>
+  <div id="header-center">
+    <h1>Anatomy of a Breakthrough Brand</h1>
+    <p>Strategic Intelligence — Interactive Visualisation</p>
+  </div>
+  <div id="header-spacer" style="width:52px"></div>
+</div>
+
+<!-- Panel -->
+<div id="panel">
+  <div id="panel-tab" onclick="toggleMinimise()">
+    <span id="panel-tab-arrow">&#x25BC;</span>&nbsp;Details
+  </div>
+  <div id="panel-header">
+    <div id="panel-title-row">
+      <div id="panel-cat"></div>
+      <div id="panel-name"></div>
+    </div>
+    <div id="panel-controls">
+      <div class="panel-btn" onclick="toggleMinimise()" title="Minimise">&#x2212;</div>
+      <div class="panel-btn" onclick="closePanel()" title="Close">&#x2715;</div>
+    </div>
+  </div>
+  <div id="panel-accent"></div>
+  <div id="panel-body">
+    <div id="panel-sub"></div>
+    <div id="panel-desc"></div>
+    <div id="panel-insight-box">
+      <div id="panel-insight-lbl">Our Thoughts</div>
+      <div id="panel-insight"></div>
+    </div>
+    <div id="panel-links">
+      <strong>Connected Nodes</strong>
+      <div id="panel-conn-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Legend -->
+<div id="legend">
+  <div class="leg"><div class="leg-dot" style="background:#51f6c0"></div><div class="leg-lbl">Strategy Foundation</div></div>
+  <div class="leg"><div class="leg-dot" style="background:#07e1e8"></div><div class="leg-lbl">Brand Expression</div></div>
+  <div class="leg"><div class="leg-dot" style="background:#6d51f6"></div><div class="leg-lbl">Market Activation</div></div>
+  <div class="leg"><div class="leg-dot" style="background:#ffd14a"></div><div class="leg-lbl">Commercial Outcome</div></div>
+  <div class="leg"><div class="leg-dot" style="background:#d8ff28"></div><div class="leg-lbl">Cultural Engine</div></div>
+  <div class="leg"><div class="leg-dot" style="background:#ff6b9d"></div><div class="leg-lbl">Category Outcomes</div></div>
+</div>
+
+<div id="zoom-controls">
+  <div class="zoom-btn" id="zoom-in">+</div>
+  <div class="zoom-btn" id="zoom-out">&#x2212;</div>
+  <div class="zoom-btn" id="zoom-reset" style="font-size:10px;font-weight:800;letter-spacing:0.04em">FIT</div>
+</div>
+
+<div id="hint">Tap a node to explore &nbsp;·&nbsp; Drag to pan &nbsp;·&nbsp; Scroll to zoom</div>
+
+<a id="cta" href="https://www.thelegion.au" target="_blank" rel="noopener">
+  Speak to a Brand Specialist
+  <svg viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const panelEl = document.getElementById('panel');
+const hintEl = document.getElementById('hint');
+
+let W, H, dpr;
+let activeNode = null;
+let isMinimised = false;
+let hintVisible = true;
+let hintTimer = null;
+
+// Pan/zoom state
+let vx=0, vy=0, vscale=1;
+const MIN_SCALE=0.3, MAX_SCALE=3.5;
+
+// Tap-ripple effect
+let ripples = [];
+
+// Floating particles
+const PARTICLES = Array.from({length:90},()=>({
+  x:Math.random(), y:Math.random(),
+  vx:(Math.random()-0.5)*0.00022, vy:(Math.random()-0.5)*0.00022,
+  r:Math.random()*1.3+0.3, a:Math.random()*0.22+0.04
+}));
+
+// Categories
+const CAT = {
+  strategy:  {label:'Strategy Foundation', color:'#51f6c0'},
+  expression:{label:'Brand Expression',    color:'#07e1e8'},
+  activation:{label:'Market Activation',   color:'#6d51f6'},
+  commercial:{label:'Commercial Outcome',  color:'#ffd14a'},
+  cultural:  {label:'Cultural Engine',     color:'#d8ff28'},
+  core:      {label:'The Destination',     color:'#ffffff'},
+  outcome:   {label:'Category Outcome',    color:'#ff6b9d'},
+};
+
+// Node data
+const NODES = [
+  {id:'core',label:'MARKET\nLEADERSHIP',layer:0,angle:0,cat:'core',
+   sub:'The compound result of every brand decision',
+   desc:'Market leadership is not luck. It is architecture. It is the deliberate result of strategic positioning, compelling identity, relentless activation, and a culture that believes in the brand from the inside out.',
+   insight:'Leaders do not find white space. They build it, claim it, and make it theirs.',
+   connects:['positioning','whitespace','identity','narrative','culture','campaigns','loyalty','pricing','measurement','architecture','evp','experience','naming','internal','evolution','equity','voice','premium','definition','relevance']},
+
+  // Ring 1
+  {id:'positioning',label:'BRAND\nPOSITIONING',layer:1,angle:270,cat:'strategy',
+   sub:'Where you compete and why you win',
+   desc:'Positioning defines the exact ground a brand claims in the minds of customers. A sharp position eliminates the need to compete on price and creates gravitational pull. Customers choose you before they compare you.',
+   insight:'The most dangerous position is the middle. It is the most crowded and the least remembered.',
+   connects:['core','whitespace','architecture','narrative','identity','campaigns']},
+  {id:'whitespace',label:'WHITE SPACE\nSTRATEGY',layer:1,angle:342,cat:'strategy',
+   sub:'Unclaimed territory where brands thrive',
+   desc:'White space is the competitive territory that competitors have not claimed or cannot claim because of who they are. Building within white space means growing without fighting for the same customers as everyone else.',
+   insight:'Most brands compete where the market already is. Breakthrough brands compete where it is going.',
+   connects:['core','positioning','campaigns','pricing']},
+  {id:'architecture',label:'BRAND\nARCHITECTURE',layer:1,angle:198,cat:'strategy',
+   sub:'Structure that scales with ambition',
+   desc:'Architecture gives a brand portfolio coherence. How products, services, and sub-brands relate and reinforce each other. The wrong architecture creates confusion; the right one creates clarity that compounds over time.',
+   insight:'The best brand architectures are invisible. Customers just understand them.',
+   connects:['core','positioning','identity','experience']},
+
+  // Ring 2 - Expression
+  {id:'identity',label:'BRAND\nIDENTITY',layer:2,angle:300,cat:'expression',
+   sub:'The visual and verbal language of leadership',
+   desc:'Identity is the translation of strategy into form. The logos, typography, colour, motion, and tone of voice that make a brand immediately recognisable and emotionally resonant. Great identity design does not decorate a brand. It reveals its character.',
+   insight:'Identity is the first second. You do not get to explain yourself before it speaks.',
+   connects:['core','positioning','narrative','experience','architecture','naming']},
+  {id:'narrative',label:'BRAND\nNARRATIVE',layer:2,angle:20,cat:'expression',
+   sub:'The belief system customers join',
+   desc:'Narrative is the story architecture that connects origin, purpose, and promise into something humans want to be part of. It is not copywriting. It is the ideological framework that gives every piece of communication a shared backbone.',
+   insight:'Customers do not buy what you do. They buy the story they tell themselves about choosing you.',
+   connects:['core','positioning','identity','campaigns','culture','evp']},
+  {id:'naming',label:'BRAND\nNAMING',layer:2,angle:60,cat:'expression',
+   sub:'The first act of positioning',
+   desc:'A name is not a label. It is the primary positioning asset. The right name creates instant category ownership, implies quality, invites curiosity, and survives markets. The wrong one forces the brand to work against itself for years.',
+   insight:'A name should do work. Not just identify, but position, imply, and invite.',
+   connects:['identity','positioning','narrative']},
+  {id:'experience',label:'BRAND\nEXPERIENCE',layer:2,angle:120,cat:'expression',
+   sub:'Where strategy meets reality',
+   desc:'Experience is every touchpoint, digital, physical, human, that shapes how a customer feels about the brand. Strategy without experience is a promise no one keeps. Experience is the only marketing that cannot be faked over time.',
+   insight:'Brand experience either compounds or erodes. There is no neutral.',
+   connects:['core','identity','architecture','measurement','loyalty','campaigns']},
+
+  // Ring 2 - Cultural
+  {id:'culture',label:'BRAND\nCULTURE',layer:2,angle:180,cat:'cultural',
+   sub:'The inside of the brand is the outside',
+   desc:'Culture is the brand most durable competitive advantage. What employees believe about the brand, how they behave, and what they will and will not do. This determines whether the brand promise is experienced or merely stated.',
+   insight:'Culture is the brand in its most honest form. You cannot fake it from the inside.',
+   connects:['core','evp','narrative','internal','loyalty']},
+  {id:'evp',label:'EMPLOYER\nBRAND & EVP',layer:2,angle:240,cat:'cultural',
+   sub:'Attracting people who build the brand',
+   desc:'The employer brand shapes who joins, who stays, and what culture produces. The most powerful EVPs do not promise perks. They articulate meaning. They attract people who were already aligned; the brand just gave them permission.',
+   insight:'The best employer brands attract people who would have applied anyway. They just needed to see themselves in it.',
+   connects:['core','culture','narrative','internal']},
+
+  // Ring 3 - Activation
+  {id:'campaigns',label:'BRAND\nCAMPAIGNS',layer:3,angle:315,cat:'activation',
+   sub:'Amplifying position at scale',
+   desc:'Campaigns amplify brand position across channels, building awareness, creating desire, and driving consideration. Short-term performance marketing fills pipelines. Long-term brand campaigns fill the imagination and build the premium.',
+   insight:'Brands that only do performance marketing are renting customers. Campaigns build ownership.',
+   connects:['core','positioning','whitespace','experience','measurement','loyalty']},
+  {id:'internal',label:'INTERNAL\nALIGNMENT',layer:3,angle:225,cat:'activation',
+   sub:'The whole organisation as brand delivery',
+   desc:'Internal alignment ensures every person in the organisation understands, believes, and delivers the brand in their daily decisions. A brand is only as strong as the last employee who touched a customer.',
+   insight:'Internal alignment is the multiplier. Without it, even the best strategy leaks.',
+   connects:['core','culture','evp','narrative','measurement']},
+  {id:'measurement',label:'BRAND\nMEASUREMENT',layer:3,angle:45,cat:'activation',
+   sub:'Proving what brand investment returns',
+   desc:'Brand measurement tracks health metrics, awareness, consideration, preference, NPS, and pricing power, so leadership can make confident investment decisions. What gets measured gets funded. Brands that can prove equity build it faster.',
+   insight:'The brands that cannot measure their equity are always first to have their budgets cut.',
+   connects:['core','campaigns','experience','loyalty','pricing']},
+  {id:'evolution',label:'BRAND\nEVOLUTION',layer:3,angle:135,cat:'activation',
+   sub:'Staying ahead of the market next move',
+   desc:'Evolution ensures the brand stays relevant as markets, technologies, and customer expectations shift. The best brands do not react to change. They anticipate and shape it, preserving earned equity while building what is next.',
+   insight:'The brands that last do not resist change. They lead it before it arrives.',
+   connects:['core','positioning','campaigns','measurement','culture']},
+
+  // Ring 3 - Commercial
+  {id:'pricing',label:'PRICING\nPOWER',layer:3,angle:168,cat:'commercial',
+   sub:'Brand equity expressed as margin',
+   desc:'Pricing power is the ultimate proof of brand strength. When customers choose you over competitors even at a higher price, that is brand equity in its most commercial form. Commoditised brands compete on price; leaders set them.',
+   insight:'Price is not what you charge. It is how much customers believe you are worth.',
+   connects:['core','positioning','whitespace','measurement','loyalty']},
+  {id:'loyalty',label:'CUSTOMER\nLOYALTY',layer:3,angle:90,cat:'commercial',
+   sub:'Compounding returns from earned trust',
+   desc:'Loyalty is the commercial proof that a brand has created genuine preference, not convenience. Loyal customers cost less to retain, spend more over time, refer others unprompted, and forgive mistakes. They are the brand most efficient growth engine.',
+   insight:'Loyal customers do not just buy again. They tell the story for you.',
+   connects:['core','experience','campaigns','culture','measurement','pricing']},
+
+  // Ring 4 - Outcomes
+  {id:'equity',label:'BRAND\nEQUITY',layer:4,angle:324,cat:'outcome',
+   sub:'The balance sheet value of trust at scale',
+   desc:'Brand equity is the accumulated commercial value of every brand decision made over time. It is what customers are willing to pay, the talent you attract, the partnerships you earn, and the premium you command. It is the only business asset that appreciates with use.',
+   insight:'Every brand decision either deposits into or withdraws from the equity account. Most companies do not know which they are doing.',
+   connects:['core']},
+  {id:'voice',label:'SHARE OF\nVOICE',layer:4,angle:36,cat:'outcome',
+   sub:'Owning the conversation in your category',
+   desc:'Share of voice is the proportion of category conversation a brand dominates. When a brand owns enough of the narrative, it no longer needs to respond to competitors. Competitors respond to it. Share of voice held consistently over time converts to share of market.',
+   insight:'The brand that frames the question controls the answer. Own the conversation before you need it.',
+   connects:['core']},
+  {id:'premium',label:'PREMIUM\nPERCEPTION',layer:4,angle:108,cat:'outcome',
+   sub:'Why customers pay more without hesitation',
+   desc:'Premium perception is not about being expensive. It is about being worth it without explanation. When a brand has premium perception, customers justify the price to themselves and defend it to others. It is the moment desire outpaces reason.',
+   insight:'Premium is not a price point. It is a feeling people decide to believe in.',
+   connects:['core']},
+  {id:'definition',label:'CATEGORY\nDEFINITION',layer:4,angle:216,cat:'outcome',
+   sub:'When your brand names how others think',
+   desc:'Category definition is the apex of brand power. It is when a brand shapes not just how it is perceived, but how the entire category is understood. Customers use the brand name as a verb or a noun for the category itself. Competitors are measured against it.',
+   insight:'When you define the category, you write the rules everyone else has to play by.',
+   connects:['core']},
+  {id:'relevance',label:'CULTURAL\nRELEVANCE',layer:4,angle:252,cat:'outcome',
+   sub:'When the brand becomes part of identity',
+   desc:'Cultural relevance is when a brand transcends product and becomes part of how people think about themselves and the world. It is referenced in conversations that have nothing to do with buying. It earns media, inspires loyalty, and creates advocates who did not choose to be marketers.',
+   insight:'The most powerful brands are not talked about in marketing meetings. They are talked about at dinner tables.',
+   connects:['core']},
+];
+
+// Build connection index
+const connSet=new Set(), CONNS=[];
+NODES.forEach(n=>{
+  (n.connects||[]).forEach(tid=>{
+    const key=[n.id,tid].sort().join('|');
+    if(!connSet.has(key)){connSet.add(key);CONNS.push([n.id,tid]);}
+  });
+});
+function getNode(id){return NODES.find(n=>n.id===id);}
+
+function layoutNodes(){
+  const isMobile=W<700, isPortrait=H>W;
+  const BASE=1000;
+  const radii=[0,BASE*0.145,BASE*0.265,BASE*0.385,BASE*0.500];
+  const rotOffset=(isMobile&&isPortrait)?Math.PI/2:0;
+
+  NODES.forEach(n=>{
+    if(n.layer===0){
+      n.wx=0; n.wy=0; n.wr=BASE*0.068;
+    } else {
+      const rad=(n.angle-90)*Math.PI/180+rotOffset;
+      n.wx=Math.cos(rad)*radii[n.layer];
+      n.wy=Math.sin(rad)*radii[n.layer];
+      n.wr=n.layer===1?BASE*0.034:n.layer===2?BASE*0.028:n.layer===3?BASE*0.023:BASE*0.019;
+    }
+    n.phase=n.phase||Math.random()*Math.PI*2;
+    n.particlePhase=n.particlePhase||Math.random();
+  });
+}
+
+function resetView(nudgeRight=false){
+  const isMobile=W<700;
+  const headerH=isMobile?110:120;
+  const footerH=isMobile?90:100;
+  const panelOffset=(!isMobile&&nudgeRight)?390/2:0;
+  const safeW=W-panelOffset*2;
+  const safeH=H-headerH-footerH;
+
+  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+  NODES.forEach(n=>{
+    const r=n.wr||0;
+    minX=Math.min(minX,n.wx-r-52); maxX=Math.max(maxX,n.wx+r+52);
+    minY=Math.min(minY,n.wy-r-52); maxY=Math.max(maxY,n.wy+r+52);
+  });
+  const worldW=maxX-minX, worldH=maxY-minY;
+  vscale=Math.min(safeW/worldW, safeH/worldH, 1.15);
+  vscale=Math.max(vscale,MIN_SCALE);
+
+  const worldCX=(minX+maxX)/2, worldCY=(minY+maxY)/2;
+  vx=(W/2+panelOffset)-worldCX*vscale;
+  vy=(headerH+safeH/2)-worldCY*vscale;
+}
+
+function worldToScreen(wx,wy){return{x:vx+wx*vscale,y:vy+wy*vscale};}
+function screenToWorld(sx,sy){return{x:(sx-vx)/vscale,y:(sy-vy)/vscale};}
+function zoomAt(sx,sy,factor){
+  const b=screenToWorld(sx,sy);
+  vscale=Math.max(MIN_SCALE,Math.min(MAX_SCALE,vscale*factor));
+  vx=sx-b.x*vscale; vy=sy-b.y*vscale;
+}
+
+function updateNodePositions(){
+  NODES.forEach(n=>{
+    const s=worldToScreen(n.wx,n.wy);
+    n.x=s.x; n.y=s.y;
+    n.r=(n.wr||50)*vscale;
+  });
+}
+
+function hexRgba(hex,a){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${a})`;
+}
+function isConnected(a,b){
+  if(!a||!b)return false;
+  return CONNS.some(([x,y])=>(x===a.id&&y===b.id)||(y===a.id&&x===b.id));
+}
+
+function drawConn(a,b,t){
+  const active=activeNode&&(a===activeNode||b===activeNode);
+  const cpx=(a.x+b.x)/2+(b.y-a.y)*0.15;
+  const cpy=(a.y+b.y)/2-(b.x-a.x)*0.15;
+  ctx.beginPath(); ctx.moveTo(a.x,a.y);
+  ctx.quadraticCurveTo(cpx,cpy,b.x,b.y);
+  if(active){
+    const g=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+    g.addColorStop(0,hexRgba(CAT[a.cat].color,0.7));
+    g.addColorStop(1,hexRgba(CAT[b.cat].color,0.7));
+    ctx.strokeStyle=g; ctx.lineWidth=1.0;
+    ctx.shadowBlur=8; ctx.shadowColor=CAT[a.cat].color;
+  } else {
+    ctx.strokeStyle='rgba(255,255,255,0.13)'; ctx.lineWidth=0.5;
+    ctx.shadowBlur=0;
+  }
+  ctx.stroke(); ctx.shadowBlur=0;
+
+  if(active){
+    const prog=((t*0.00055)+(a.particlePhase||0))%1;
+    const px=(1-prog)*(1-prog)*a.x+2*(1-prog)*prog*cpx+prog*prog*b.x;
+    const py=(1-prog)*(1-prog)*a.y+2*(1-prog)*prog*cpy+prog*prog*b.y;
+    ctx.beginPath(); ctx.arc(px,py,2,0,Math.PI*2);
+    ctx.fillStyle=hexRgba(CAT[a.cat].color,0.95);
+    ctx.shadowBlur=8; ctx.shadowColor=CAT[a.cat].color;
+    ctx.fill(); ctx.shadowBlur=0;
+  }
+}
+
+function drawNode(n,t){
+  const isActive=activeNode===n;
+  const isConn_=isConnected(n,activeNode);
+  const hasAny=!!activeNode;
+  const dimmed=hasAny&&!isActive&&!isConn_&&n.layer!==0;
+  const pulse=Math.sin(t*0.0009+n.phase)*0.04+1;
+  const scale=isActive?1.22:isConn_?1.08:0.9*pulse;
+  const r=n.r*scale;
+  const col=CAT[n.cat].color;
+  const baseAlpha=dimmed?0.18:1;
+
+  if(!dimmed&&(isActive||isConn_)){
+    const aura=ctx.createRadialGradient(n.x,n.y,r*0.5,n.x,n.y,r*3.5);
+    aura.addColorStop(0,hexRgba(col,isActive?0.16:0.07));
+    aura.addColorStop(1,'transparent');
+    ctx.beginPath(); ctx.arc(n.x,n.y,r*3.5,0,Math.PI*2);
+    ctx.fillStyle=aura; ctx.fill();
+  }
+
+  ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2);
+  if(n.layer===0){
+    ctx.fillStyle=isActive?'rgba(81,246,192,0.16)':'rgba(81,246,192,0.09)';
+  } else {
+    ctx.fillStyle=hexRgba(col,isActive?0.22:isConn_?0.16:0.1*baseAlpha);
+  }
+  if(isActive&&n.layer!==0){ctx.shadowBlur=26;ctx.shadowColor=col;}
+  ctx.fill(); ctx.shadowBlur=0;
+
+  if(n.layer!==0){
+    ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2);
+    ctx.strokeStyle=hexRgba(col,isActive?1:isConn_?0.75:0.4*baseAlpha);
+    ctx.lineWidth=isActive?1.5:0.9;
+    if(n.layer===4){ctx.setLineDash([3,5]);}
+    if(isActive){ctx.shadowBlur=12;ctx.shadowColor=col;}
+    ctx.stroke(); ctx.setLineDash([]); ctx.shadowBlur=0;
+  }
+
+  if(n.layer===0){
+    const o1=r*1.42+Math.sin(t*0.0005)*1.5;
+    ctx.save(); ctx.translate(n.x,n.y); ctx.rotate(t*0.0003);
+    ctx.beginPath(); ctx.arc(0,0,o1,0,Math.PI*2);
+    ctx.strokeStyle='rgba(81,246,192,0.18)'; ctx.lineWidth=0.8;
+    ctx.setLineDash([4,10]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+
+    const o2=r*1.88+Math.sin(t*0.0004)*2;
+    ctx.save(); ctx.translate(n.x,n.y); ctx.rotate(-t*0.00015);
+    ctx.beginPath(); ctx.arc(0,0,o2,0,Math.PI*2);
+    ctx.strokeStyle='rgba(7,225,232,0.10)'; ctx.lineWidth=0.6;
+    ctx.setLineDash([2,16]); ctx.stroke(); ctx.setLineDash([]);
+    [0,Math.PI*0.66,Math.PI*1.33].forEach(o=>{
+      ctx.beginPath(); ctx.arc(Math.cos(o)*o2,Math.sin(o)*o2,2,0,Math.PI*2);
+      ctx.fillStyle='rgba(81,246,192,0.6)'; ctx.fill();
+    });
+    ctx.restore();
+
+    const cg=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r);
+    cg.addColorStop(0,'rgba(81,246,192,0.22)');
+    cg.addColorStop(0.5,'rgba(7,225,232,0.08)');
+    cg.addColorStop(1,'rgba(255,255,255,0.02)');
+    ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2);
+    ctx.fillStyle=cg; ctx.fill();
+
+    ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2);
+    ctx.strokeStyle=isActive?'rgba(81,246,192,1)':'rgba(81,246,192,0.72)';
+    ctx.lineWidth=isActive?2:1.2;
+    ctx.shadowBlur=isActive?22:14; ctx.shadowColor='#51f6c0';
+    ctx.stroke(); ctx.shadowBlur=0;
+  }
+
+  const lines=n.label.split('\n');
+  const labelAlpha=dimmed?0.2:1;
+
+  if(n.layer===0){
+    const fs=Math.max(11,r*0.35);
+    ctx.font=`900 ${fs}px 'Montserrat',sans-serif`;
+    ctx.fillStyle='rgba(255,255,255,0.96)';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.shadowBlur=14; ctx.shadowColor='rgba(81,246,192,0.55)';
+    lines.forEach((l,i)=>ctx.fillText(l,n.x,n.y+(i-(lines.length-1)/2)*(fs*1.15)));
+    ctx.shadowBlur=0;
+    ctx.font=`500 ${Math.max(6,fs*0.38)}px 'Montserrat',sans-serif`;
+    ctx.fillStyle='rgba(81,246,192,0.65)';
+    ctx.fillText('THE GOAL',n.x,n.y+(lines.length/2)*(fs*1.15)+fs*0.8);
+  } else {
+    const angle=Math.atan2(n.wy,n.wx);
+    const offset=r+(isActive?24:18);
+    const lx=n.x+Math.cos(angle)*offset;
+    const ly=n.y+Math.sin(angle)*offset;
+    const fs=Math.max(8,r*0.36);
+    ctx.font=`800 ${fs}px 'Montserrat',sans-serif`;
+    ctx.fillStyle=`rgba(255,255,255,${labelAlpha})`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.shadowBlur=8; ctx.shadowColor='rgba(0,0,0,0.95)';
+    lines.forEach((l,i)=>ctx.fillText(l,lx,ly+(i-(lines.length-1)/2)*(fs+3)));
+    ctx.shadowBlur=0;
+  }
+}
+
+function spawnRipple(x,y,color){
+  ripples.push({x,y,color,r:0,maxR:80,alpha:0.7,t:0});
+}
+function drawRipples(){
+  ripples=ripples.filter(r=>r.alpha>0.01);
+  ripples.forEach(r=>{
+    r.r+=3.5; r.alpha*=0.88; r.t++;
+    ctx.beginPath(); ctx.arc(r.x,r.y,r.r,0,Math.PI*2);
+    ctx.strokeStyle=hexRgba(r.color,r.alpha);
+    ctx.lineWidth=1.5; ctx.stroke();
+  });
+}
+
+function drawParticles(){
+  PARTICLES.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=1; if(p.x>1)p.x=0;
+    if(p.y<0)p.y=1; if(p.y>1)p.y=0;
+    ctx.beginPath(); ctx.arc(p.x*W,p.y*H,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,255,255,${p.a*0.4})`; ctx.fill();
+  });
+}
+
+function draw(t){
+  ctx.clearRect(0,0,W,H);
+  drawParticles();
+  updateNodePositions();
+
+  const B=1000;
+  [B*0.145,B*0.265,B*0.385,B*0.500].forEach((wr,i)=>{
+    ctx.beginPath(); ctx.arc(vx,vy,wr*vscale,0,Math.PI*2);
+    ctx.strokeStyle=i===3?'rgba(255,107,157,0.08)':'rgba(255,255,255,0.04)';
+    ctx.lineWidth=0.6; ctx.setLineDash([1,10]); ctx.stroke(); ctx.setLineDash([]);
+  });
+
+  CONNS.forEach(([ai,bi])=>{
+    const a=getNode(ai),b=getNode(bi); if(!a||!b)return;
+    drawConn(a,b,t);
+  });
+
+  [4,3,2,1,0].forEach(layer=>
+    NODES.filter(n=>n.layer===layer).forEach(n=>drawNode(n,t))
+  );
+
+  drawRipples();
+}
+
+function openPanel(n){
+  if(!n){closePanel();return;}
+  activeNode=n; isMinimised=false;
+  const cat=CAT[n.cat];
+  document.getElementById('panel-accent').style.background=cat.color;
+  document.getElementById('panel-cat').textContent=cat.label;
+  document.getElementById('panel-cat').style.color=cat.color;
+  document.getElementById('panel-name').textContent=n.label.replace('\n',' ');
+  document.getElementById('panel-sub').textContent=n.sub;
+  document.getElementById('panel-desc').textContent=n.desc;
+  document.getElementById('panel-insight-box').style.borderLeftColor=cat.color;
+  document.getElementById('panel-insight-lbl').style.color=cat.color;
+  document.getElementById('panel-insight').textContent=n.insight;
+  const connNames=(n.connects||[])
+    .filter(id=>id!=='core')
+    .map(id=>{const nd=getNode(id);return nd?nd.label.replace('\n',' '):'';})
+    .filter(Boolean).slice(0,8).join(' · ');
+  document.getElementById('panel-conn-list').textContent=connNames||'Core node';
+  panelEl.classList.remove('minimised');
+  panelEl.classList.add('open');
+  hideHint();
+  if(W>=700){
+    vx-=195;
+  }
+}
+
+function closePanel(){
+  if(W>=700&&activeNode){vx+=195;}
+  activeNode=null; isMinimised=false;
+  panelEl.classList.remove('open','minimised');
+  showHint();
+}
+
+function toggleMinimise(){
+  if(!panelEl.classList.contains('open')&&!panelEl.classList.contains('minimised'))return;
+  isMinimised=!isMinimised;
+  panelEl.classList.toggle('minimised',isMinimised);
+  panelEl.classList.toggle('open',!isMinimised);
+}
+window.closePanel=closePanel;
+window.toggleMinimise=toggleMinimise;
+
+function hideHint(){
+  if(hintTimer)clearTimeout(hintTimer);
+  hintEl.style.opacity='0';
+  hintVisible=false;
+}
+function showHint(){
+  if(hintTimer)clearTimeout(hintTimer);
+  hintTimer=setTimeout(()=>{
+    hintEl.style.opacity='1';
+    hintVisible=true;
+  },1200);
+}
+
+function hitTest(sx,sy){
+  for(let i=NODES.length-1;i>=0;i--){
+    const n=NODES[i];
+    const dx=sx-n.x,dy=sy-n.y;
+    const hitR=Math.max(n.r*2.0,24);
+    if(Math.sqrt(dx*dx+dy*dy)<hitR)return n;
+  }
+  return null;
+}
+
+let isDragging=false,dragStartX=0,dragStartY=0,dragStartVX=0,dragStartVY=0;
+let lastTouchDist=0, pointerMoved=false;
+
+canvas.addEventListener('mousedown',e=>{
+  isDragging=true; pointerMoved=false;
+  dragStartX=e.clientX; dragStartY=e.clientY;
+  dragStartVX=vx; dragStartVY=vy;
+  canvas.classList.add('grabbing');
+});
+canvas.addEventListener('mousemove',e=>{
+  if(!isDragging){
+    const r=canvas.getBoundingClientRect();
+    canvas.style.cursor=hitTest(e.clientX-r.left,e.clientY-r.top)?'pointer':'grab';
+    return;
+  }
+  const dx=e.clientX-dragStartX,dy=e.clientY-dragStartY;
+  if(Math.abs(dx)>3||Math.abs(dy)>3)pointerMoved=true;
+  vx=dragStartVX+dx; vy=dragStartVY+dy;
+});
+canvas.addEventListener('mouseup',e=>{
+  canvas.classList.remove('grabbing');
+  if(!pointerMoved){
+    const r=canvas.getBoundingClientRect();
+    const hit=hitTest(e.clientX-r.left,e.clientY-r.top);
+    if(hit){
+      spawnRipple(hit.x,hit.y,CAT[hit.cat].color);
+      openPanel(hit);
+    } else {
+      closePanel();
+    }
+  }
+  isDragging=false;
+});
+canvas.addEventListener('mouseleave',()=>{isDragging=false;canvas.classList.remove('grabbing');});
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const r=canvas.getBoundingClientRect();
+  zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.12:1/1.12);
+},{passive:false});
+
+canvas.addEventListener('touchstart',e=>{
+  e.preventDefault(); pointerMoved=false;
+  if(e.touches.length===1){
+    isDragging=true;
+    dragStartX=e.touches[0].clientX; dragStartY=e.touches[0].clientY;
+    dragStartVX=vx; dragStartVY=vy;
+  } else if(e.touches.length===2){
+    isDragging=false;
+    const dx=e.touches[0].clientX-e.touches[1].clientX;
+    const dy=e.touches[0].clientY-e.touches[1].clientY;
+    lastTouchDist=Math.sqrt(dx*dx+dy*dy);
+  }
+},{passive:false});
+
+canvas.addEventListener('touchmove',e=>{
+  e.preventDefault();
+  if(e.touches.length===1&&isDragging){
+    const dx=e.touches[0].clientX-dragStartX;
+    const dy=e.touches[0].clientY-dragStartY;
+    if(Math.abs(dx)>5||Math.abs(dy)>5)pointerMoved=true;
+    vx=dragStartVX+dx; vy=dragStartVY+dy;
+  } else if(e.touches.length===2){
+    pointerMoved=true;
+    const dx=e.touches[0].clientX-e.touches[1].clientX;
+    const dy=e.touches[0].clientY-e.touches[1].clientY;
+    const dist=Math.sqrt(dx*dx+dy*dy);
+    const midX=(e.touches[0].clientX+e.touches[1].clientX)/2;
+    const midY=(e.touches[0].clientY+e.touches[1].clientY)/2;
+    const r=canvas.getBoundingClientRect();
+    zoomAt(midX-r.left,midY-r.top,dist/lastTouchDist);
+    lastTouchDist=dist;
+  }
+},{passive:false});
+
+canvas.addEventListener('touchend',e=>{
+  if(e.touches.length===0&&!pointerMoved&&isDragging){
+    const r=canvas.getBoundingClientRect();
+    const t=e.changedTouches[0];
+    const hit=hitTest(t.clientX-r.left,t.clientY-r.top);
+    if(hit){
+      spawnRipple(hit.x,hit.y,CAT[hit.cat].color);
+      openPanel(hit);
+    } else {
+      closePanel();
+    }
+  }
+  if(e.touches.length===0)isDragging=false;
+},{passive:false});
+
+document.getElementById('zoom-in').addEventListener('click',()=>zoomAt(W/2,H/2,1.25));
+document.getElementById('zoom-out').addEventListener('click',()=>zoomAt(W/2,H/2,1/1.25));
+document.getElementById('zoom-reset').addEventListener('click',()=>{
+  layoutNodes(); resetView(!!activeNode);
+});
+
+function resize(){
+  dpr=window.devicePixelRatio||1;
+  W=canvas.offsetWidth; H=canvas.offsetHeight;
+  canvas.width=W*dpr; canvas.height=H*dpr;
+  ctx.scale(dpr,dpr);
+  layoutNodes();
+  resetView();
+}
+
+function loop(t){draw(t);requestAnimationFrame(loop);}
+window.addEventListener('resize',resize);
+resize();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
